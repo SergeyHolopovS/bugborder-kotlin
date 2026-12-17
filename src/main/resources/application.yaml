@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: bugborder
+
+security:
+  jwt:
+    issuer: bugborder
+    secret: ${JWT_SECRET:bugborder-local-development-secret-change-me}
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
