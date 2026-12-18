@@ -1,0 +1,13 @@
+.git
+.agents
+.aws
+.codex
+.gradle
+.idea
+.kotlin
+build
+out
+*.iml
+*.log
+.env
+HELP.md

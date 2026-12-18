@@ -22,15 +22,21 @@ class BugRepositoryImpl(
 ) : BugRepository {
 
     @Transactional
-    override fun create(name: String, description: String, tags: List<String>): Bug {
+    override fun create(
+        name: String,
+        description: String,
+        tags: List<String>,
+        strength: Strength,
+        type: Type,
+    ): Bug {
         val entity = BugJpaEntity(
             id = UUID.randomUUID(),
             name = name,
             description = description,
             tags = tags.toList(),
             status = Status.OPEN,
-            strength = Strength.LOW,
-            type = Type.REST,
+            strength = strength,
+            type = type,
         )
 
         return bugJpaRepository.save(entity).toDomain()

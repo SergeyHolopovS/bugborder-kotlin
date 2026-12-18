@@ -14,6 +14,7 @@ import org.springframework.web.filter.OncePerRequestFilter
 @Component
 class JwtAuthenticationFilter(
     private val jwtUtil: JwtUtil,
+    private val jwtCookieService: JwtCookieService,
     private val userDetailsService: UserDetailsService,
 ) : OncePerRequestFilter() {
 
@@ -22,11 +23,7 @@ class JwtAuthenticationFilter(
         response: HttpServletResponse,
         filterChain: FilterChain,
     ) {
-        val token = request.getHeader(AUTHORIZATION_HEADER)
-            ?.takeIf { it.startsWith(BEARER_PREFIX, ignoreCase = true) }
-            ?.substring(BEARER_PREFIX.length)
-            ?.trim()
-            ?.takeIf { it.isNotEmpty() }
+        val token = jwtCookieService.readAccessToken(request)
 
         if (token == null || SecurityContextHolder.getContext().authentication != null) {
             filterChain.doFilter(request, response)
@@ -62,10 +59,5 @@ class JwtAuthenticationFilter(
         }
 
         filterChain.doFilter(request, response)
-    }
-
-    private companion object {
-        const val AUTHORIZATION_HEADER = "Authorization"
-        const val BEARER_PREFIX = "Bearer "
     }
 }

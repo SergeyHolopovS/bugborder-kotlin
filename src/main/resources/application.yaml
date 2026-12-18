@@ -1,6 +1,18 @@
 spring:
   application:
     name: bugborder
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bugborder}
+    username: ${DB_USERNAME:bugborder}
+    password: ${DB_PASSWORD:bugborder}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
 
 security:
   jwt:
@@ -8,3 +20,39 @@ security:
     secret: ${JWT_SECRET:bugborder-local-development-secret-change-me}
     access-token-ttl: 15m
     refresh-token-ttl: 30d
+    cookie:
+      access-token-name: access_token
+      refresh-token-name: refresh_token
+      secure: ${JWT_COOKIE_SECURE:false}
+      same-site: Strict
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    request-interceptor: |
+      function(request) {
+        const cookie = document.cookie
+          .split('; ')
+          .find(row => row.startsWith('XSRF-TOKEN='));
+        if (cookie) {
+          request.headers['X-XSRF-TOKEN'] = decodeURIComponent(cookie.split('=')[1]);
+        }
+        return request;
+      }
+
+bootstrap:
+  admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:true}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:admin@bugborder.local}
+    name: ${BOOTSTRAP_ADMIN_NAME:Bootstrap Admin}
+    password-bytes: 24
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

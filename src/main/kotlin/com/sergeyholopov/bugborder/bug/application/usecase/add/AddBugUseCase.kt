@@ -20,7 +20,13 @@ class AddBugUseCase(
         if (description.isBlank()) throw ValidationException("Bug description must not be blank")
 
         return AddBugResult(
-            bug = bugRepository.create(name, description, tags),
+            bug = bugRepository.create(
+                name = name,
+                description = description,
+                tags = tags,
+                strength = command.strength,
+                type = command.type,
+            ),
         )
     }
 }

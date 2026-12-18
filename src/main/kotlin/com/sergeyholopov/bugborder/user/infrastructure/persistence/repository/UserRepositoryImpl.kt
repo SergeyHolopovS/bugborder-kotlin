@@ -1,6 +1,7 @@
 package com.sergeyholopov.bugborder.user.infrastructure.persistence.repository
 
 import com.sergeyholopov.bugborder.user.domain.model.User
+import com.sergeyholopov.bugborder.user.domain.model.UserType
 import com.sergeyholopov.bugborder.user.domain.repository.UserRepository
 import com.sergeyholopov.bugborder.user.infrastructure.persistence.entity.UserJpaEntity
 import com.sergeyholopov.bugborder.share.exceptions.UserAlreadyExistsException
@@ -21,6 +22,9 @@ class UserRepositoryImpl(
 
     @Transactional(readOnly = true)
     override fun existsByEmail(email: String): Boolean = userJpaRepository.existsByEmail(email)
+
+    @Transactional(readOnly = true)
+    override fun existsByType(type: UserType): Boolean = userJpaRepository.existsByType(type)
 
     @Transactional
     override fun create(user: User): User = try {
