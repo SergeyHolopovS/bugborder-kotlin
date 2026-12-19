@@ -1,6 +1,8 @@
 spring:
   application:
     name: bugborder
+  profiles:
+    default: dev
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bugborder}
     username: ${DB_USERNAME:bugborder}
